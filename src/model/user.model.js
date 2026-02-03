@@ -1,19 +1,38 @@
-const mongoose = require('mongoose')
 
-const userschema = mongoose({
-    firstname:{
-        type: String
+const mongoose = require("mongoose");
+
+const userSchema = mongoose.Schema(
+  {
+    firstname: {
+      type: String,
     },
-    secondname:{
-        type: String
+    lastname: {
+      type: String,
     },
-     email:{
-        type: String
+    email: {
+      type: String,
     },
-     mobileNo:{
-        type: String
+    password: {
+      type: String,
     },
-     password:{
-        type: String
+    gender: {
+      type: String,
+      enum:['Male','Female']
     },
-})
+    mobileNo: {
+      type: String,
+    },
+    profileImage: {
+      type: String,
+    },
+    DOB: {
+      type: Date,
+    },
+  },
+  {
+    timestamps: true,
+    versionkey: false
+  },
+);
+
+module.exports = mongoose.model('user', userSchema)

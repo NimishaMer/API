@@ -1,13 +1,15 @@
-const express = require('express')
-
-const { getMethod } = require('../controller/index.controller')
+const express = require("express");
 const routes = express.Router();
-routes.get("/", getMethod)
-// routes.use("/user")
-// routes.use("/product")
-// routes.use("/cart")
 
+const { getMethod, addNewuser } = require("../controller/index.controller");
+const uploadImage = require("../middleware/uploadmiddleware");
 
-routes.post("/add-user", addNewuser);
+routes.get("/", getMethod);
+
+routes.post(
+  "/add-user",
+  uploadImage.single("profileImage"),
+  addNewuser
+);
 
 module.exports = routes;

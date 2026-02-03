@@ -1,15 +1,20 @@
-const express = require('express')
-const port = 9999 ;
+require("dotenv").config();
+const express = require("express");
 const app = express();
 
-//middleware
-app.use(express.urlencoded());
+const dbconnect = require("./config/dbconnect");
+dbconnect();
 
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 
-//routes
-app.use("/", require("./routes/index.routes"))
+// ✅ correct static path
+app.use("/uploads", express.static("src/uploads"));
 
+// routes
+app.use("/api", require("./routes/index.routes"));
 
-app.listen(port, ()=>{
-    console.log(`localhost:${port}`)
-})
+const port = 9999;
+app.listen(port, () => {
+  console.log(`http://localhost:${port}`);
+});

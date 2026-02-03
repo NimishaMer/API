@@ -1,26 +1,34 @@
-const { status, StatusCodes } = require('http-status-codes')
-const user = require("../model/user.model");
+const { StatusCodes } = require("http-status-codes");
+const User = require("../model/user.model");
+const bcrypt = require("bcrypt");
 
 exports.getMethod = (req, res) => {
-    res.status(200).json({
-        message: 'get method',
-        data: { name: 'hello' },
-        error: false
-    });
+  return res.status(200).json({
+    message: "GET API working",
+    error: false,
+  });
 };
 
+exports.addNewuser = async (req, res) => {
+  try {
+    const imagePath = req.file ? `/uploads/${req.file.filename}` : "";
+    const hashedPassword = await bcrypt.hash(req.body.password, 10);
 
-exports.addNewuser = async(req , res)=>{
-    try {
-         let imagePath = req.file ? `/uplods/${req.file.filename}` : "";
-         let hasepassword = await bcrypt.hash(req.body.password, 10)
-         let User = await User.create({
-            ...req.body,
-            password: hasepassword,
-            profileImage : imagePath
-         })
-    } catch (error) {
-        console.log(error)
-        return React.status(StatusCodes.INTERNAL_SERVER_ERROR).json({message: 'server Error', err:error.message})
-    }
-}
+    const newUser = await User.create({
+      ...req.body,
+      password: hashedPassword,
+      profileImage: imagePath,
+    });
+
+    return res.status(StatusCodes.CREATED).json({
+      message: "User added successfully",
+      user: newUser,
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      message: "Server error",
+      error: error.message,
+    });
+  }
+};
